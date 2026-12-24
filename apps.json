@@ -90,6 +90,20 @@
       "pwa": true
     },
     {
+      "slug": "alibi",
+      "name": "Alibi",
+      "tagline": "A detective game for two teams: the case on the TV, private clues on every phone — or investigate it alone.",
+      "category": "Games",
+      "langs": [
+        "RU"
+      ],
+      "accent": "#e07b3c",
+      "icon": "icons/apps/alibi.png",
+      "kind": "web",
+      "url": "https://alibi.vladcherry.workers.dev/",
+      "pwa": true
+    },
+    {
       "slug": "cesta",
       "name": "IRPF",
       "tagline": "Spanish income tax across every income at once: effective and marginal rates, and the stretches where a raise barely arrives.",

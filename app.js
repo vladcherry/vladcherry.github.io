@@ -55,13 +55,15 @@
     return app.pwa ? PWA_BADGE : WEB_BADGE;
   }
 
+  // Not every app lives under this domain — one runs on a Cloudflare Worker.
+  const ext = (href) => (/^https?:/i.test(href) ? ' rel="noopener"' : '');
+
   function card(app) {
     const desktop = app.kind === 'desktop';
     // Clicking the card itself must never start a download, so for a desktop app
     // the card points at the release page and only the button fetches the binary.
     const cardHref = desktop ? (app.release || app.repo) : app.url;
     const action = desktop ? `Download${app.size ? ` · ${esc(app.size)}` : ''}` : 'Open';
-    const external = desktop ? ' rel="noopener"' : '';
 
     const li = document.createElement('li');
     li.className = 'card';
@@ -70,7 +72,7 @@
       <div class="card__head">
         <img class="card__icon" src="${esc(app.icon)}" width="52" height="52" alt="" loading="lazy" decoding="async">
         <div class="card__id">
-          <h2 class="card__name"><a href="${esc(cardHref)}"${external}>${esc(app.name)}</a></h2>
+          <h2 class="card__name"><a href="${esc(cardHref)}"${ext(cardHref)}>${esc(app.name)}</a></h2>
           <div class="card__meta">
             <span class="tag tag--cat">${esc(app.category)}</span>
             ${langTag(app)}
@@ -80,8 +82,8 @@
       </div>
       <p class="card__text">${esc(app.tagline)}</p>
       <div class="card__foot">
-        <a class="card__open" href="${esc(app.url)}"${external}>${action}</a>
-        <a class="card__src" href="${esc(app.repo)}" rel="noopener">Source</a>
+        <a class="card__open" href="${esc(app.url)}"${ext(app.url)}>${action}</a>
+        ${app.repo ? `<a class="card__src" href="${esc(app.repo)}" rel="noopener">Source</a>` : ''}
       </div>`;
     return li;
   }

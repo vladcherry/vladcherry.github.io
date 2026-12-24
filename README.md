@@ -52,12 +52,19 @@ Then:
 1. Drop a 192×192 icon at `icons/apps/my-app.png` (copy it from the app's own manifest).
 2. Add that icon path to `SHELL` in [`sw.js`](sw.js) and bump `VERSION`, so it is
    precached and the old cache is dropped.
-3. For a web app, add the URL to [`sitemap.xml`](sitemap.xml) if you care about
-   search engines. Download links stay out of the sitemap.
+3. For a web app on this domain, add the URL to [`sitemap.xml`](sitemap.xml) if you
+   care about search engines. Download links stay out, and so do apps on another
+   host — a sitemap may only list URLs of the site that serves it.
 
 `category` values drive the filter chips automatically — a new one just appears.
 `pwa: false` marks a web app that has no manifest, so it shows a plain **Web** badge
 instead of **Installable**.
+
+`url` is normally a path on this domain, but it can be a full URL — Alibi runs on a
+Cloudflare Worker rather than on Pages. Anything starting with `http` is linked with
+`rel="noopener"` automatically. `repo` is optional: leave it out for an app whose
+repository is private, and the card simply has no **Source** link rather than a link
+that 404s for everyone but me.
 
 `langs` lists every language the app's own interface offers, as one badge. **The
 first code is the language the app opens in** — take it from that app's
