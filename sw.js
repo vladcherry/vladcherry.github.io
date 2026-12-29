@@ -8,7 +8,7 @@
  * out of the way of everything else.
  */
 
-const VERSION = 'store-v3';
+const VERSION = 'store-v4';
 
 const SHELL = [
   '/',
@@ -25,6 +25,7 @@ const SHELL = [
   '/icons/apps/bus-radar.png',
   '/icons/apps/beer-ispindel.png',
   '/icons/apps/alibi.png',
+  '/icons/apps/nearby.png',
   '/icons/apps/mdzy.png',
   '/icons/apps/barogram.png',
   '/icons/apps/fit-balance.png',

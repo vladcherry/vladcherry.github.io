@@ -104,6 +104,24 @@
       "pwa": true
     },
     {
+      "slug": "nearby",
+      "name": "Nearby",
+      "tagline": "An audio guide to wherever you are: places from Wikipedia and OpenStreetMap around you, retold as a short story by a model running on your own phone and read aloud.",
+      "category": "Travel",
+      "langs": [
+        "EN",
+        "UA",
+        "RU",
+        "ES"
+      ],
+      "accent": "#8a5424",
+      "icon": "icons/apps/nearby.png",
+      "kind": "web",
+      "url": "/nearby/",
+      "repo": "https://github.com/vladcherry/nearby",
+      "pwa": true
+    },
+    {
       "slug": "cesta",
       "name": "IRPF",
       "tagline": "Spanish income tax across every income at once: effective and marginal rates, and the stretches where a raise barely arrives.",
